@@ -1,0 +1,31 @@
+# docker-compose.yml
+# Full local test of the production Docker image before EBS deploy.
+#
+# Usage:
+#   docker compose up --build
+#   Open http://localhost
+
+version: "3.9"
+
+services:
+  imhm:
+    build:
+      context: .                          # parent folder (contains both imhm-v2/ and imhm-frontend/)
+      dockerfile: imhm-frontend/Dockerfile
+    image: imhm:latest
+    container_name: imhm_app
+    restart: unless-stopped
+    ports:
+      - "80:80"                           # Nginx (React + API proxy)
+    env_file:
+      - imhm-v2/.env
+    volumes:
+      - ./imhm-v2/certs:/app/certs:ro    # Mount real certs at runtime
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

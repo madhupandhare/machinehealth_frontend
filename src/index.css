@@ -1,0 +1,94 @@
+/* ═══════════════════════════════════════════════
+   IMHM Dashboard — Clean White Minimal Theme
+   Fonts: Syne (display) + DM Sans (body) + DM Mono
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* Palette */
+  --white:      #ffffff;
+  --off-white:  #f8f9fb;
+  --bg:         #f4f6f9;
+  --card:       #ffffff;
+  --border:     #e8ecf2;
+  --border-2:   #d0d8e4;
+
+  /* Brand */
+  --blue:       #2563eb;
+  --blue-light: #eff6ff;
+  --blue-mid:   #93c5fd;
+
+  /* Status */
+  --green:      #16a34a;
+  --green-bg:   #f0fdf4;
+  --green-ring: #bbf7d0;
+  --yellow:     #d97706;
+  --yellow-bg:  #fffbeb;
+  --yellow-ring:#fde68a;
+  --red:        #dc2626;
+  --red-bg:     #fef2f2;
+  --red-ring:   #fecaca;
+
+  /* Sensor colours */
+  --vib:        #2563eb;
+  --tmp:        #ea580c;
+  --cur:        #16a34a;
+  --aco:        #7c3aed;
+
+  /* Text */
+  --txt-primary:   #0f172a;
+  --txt-secondary: #475569;
+  --txt-muted:     #94a3b8;
+  --txt-xmuted:    #cbd5e1;
+
+  /* Type */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 18px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:    0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--txt-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+
+/* recharts tooltip */
+.recharts-tooltip-wrapper { outline: none; }
+.custom-tooltip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
+.custom-tooltip .label { color: var(--txt-muted); margin-bottom: 4px; font-size: 11px; }
+.custom-tooltip .value { color: var(--txt-primary); font-weight: 500; }
+
+/* Animations */
+@keyframes fadeIn    { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse-red { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.35)} 50%{box-shadow:0 0 0 8px rgba(220,38,38,0)} }
+@keyframes spin      { to{transform:rotate(360deg)} }
+@keyframes blink     { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.fade-in { animation: fadeIn .4s ease both; }
