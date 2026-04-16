@@ -7,7 +7,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { api } from '../utils/api';
 import { MACHINE_ID } from '../utils/helpers';
 
-const POLL_MS = 30000; // 30 seconds
+const POLL_MS = 150000; // 150 seconds (2.5 minutes)
 
 export function useMachineData() {
   const [latest,        setLatest]        = useState(null);
@@ -55,7 +55,7 @@ export function useMachineData() {
     // Immediate first fetch
     fetchData();
 
-    // Poll every 30s
+    // Poll every 150s
     timerRef.current = setInterval(fetchData, POLL_MS);
 
     // Countdown display every 1s
